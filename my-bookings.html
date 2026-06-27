@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | HyperLocal</title>
+
+    <style>
+
+        body{
+            margin:0;
+            background:#f4f6f8;
+            font-family:system-ui, -apple-system, BlinkMacSystemFont,
+                         'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
+                         'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        header{
+            background:white;
+            padding:18px 40px;
+            border-bottom:1px solid #ddd;
+            font-size:20px;
+            font-weight:600;
+        }
+
+        .container{
+            max-width:800px;
+            margin:40px auto;
+            padding:20px;
+        }
+
+        .booking-card{
+            background:white;
+            padding:25px;
+            border-radius:12px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .booking-item{
+            margin-bottom:15px;
+            font-size:16px;
+        }
+
+        h2{
+            margin-top:0;
+        }
+        .delete-btn{
+            padding:10px 18px;
+            border:none;
+            background:red;
+            color:white;
+            border-radius:8px;
+            cursor:pointer;
+            margin-top:10px;
+        }
+
+        .delete-btn:hover{
+            opacity:0.9;
+        }
+        .edit-btn{
+            padding:10px 18px;
+            border:none;
+            background:#3b82f6;
+            color:white;
+            border-radius:8px;
+            cursor:pointer;
+            margin-top:10px;
+            margin-right:10px;
+        }
+
+        .edit-btn:hover{
+            background:#2563eb;
+        }
+        .status{
+            font-weight: 600;
+            color: orange;
+        }
+        .navbar{
+
+            background:white;
+            padding:15px 40px;
+            display:flex;
+            gap:20px;
+            align-items:center;
+            border-bottom:1px solid #ddd;
+        }
+        .navbar a{
+            text-decoration:none;
+            color:#333;
+            font-weight:600;
+        }
+        .navbar button{
+            margin-left:auto;
+            padding:8px 15px;
+            border:none;
+            background:red;
+            color:white;
+            border-radius:8px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>My Bookings
+    <div class="navbar">
+
+    <a href="user-dashboard.html">
+        Home
+    </a>
+
+    <a href="services.html">
+        Services
+    </a>
+
+    <a href="my-bookings.html">
+        My Bookings
+    </a>
+
+    <a href="profile.html">
+        Profile
+    </a>
+
+    <a href="stats.html">
+    Statistics
+    </a>
+    <button onclick="logout()">
+        Logout
+    </button>
+
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="booking-card">
+
+        <h2>Latest Booking</h2>
+
+        <div id="bookingDetails"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+if(
+    localStorage.getItem("loggedIn")
+    !== "true"
+){
+
+    window.location.href =
+        "login.html";
+
+}
+
+let bookings =
+    JSON.parse(
+        localStorage.getItem("bookings")
+    ) || [];
+
+let bookingDetails =
+    document.getElementById("bookingDetails");
+
+if(bookings.length > 0){
+
+    bookings.forEach(function(booking,index){
+
+        bookingDetails.innerHTML += `
+
+            <div class="booking-card">
+
+                <div class="booking-item">
+                    <strong>Service:</strong>
+                    ${booking.service}
+                </div>
+
+                <div class="booking-item">
+                    <strong>Date:</strong>
+                    ${booking.date}
+                </div>
+
+                <div class="booking-item">
+                    <strong>Time:</strong>
+                    ${booking.time}
+                </div>
+
+                <div class="booking-item">
+                    <strong>Location:</strong>
+                    ${booking.location}
+                </div>
+
+                <div class="booking-item">
+                    <strong>Notes:</strong>
+                    ${booking.notes}
+                </div>
+
+                <div class="booking-item">
+                    <strong>Status:</strong>
+                    <span class="status">
+                        ${booking.status || "Pending"}
+                    </span>
+                </div>
+
+                <button class="edit-btn"
+                onclick="editBooking(${index})">
+                Edit Booking
+                </button>
+
+                <button onclick="deleteBooking(${index})"class="delete-btn">Delete Booking</button>
+                <hr>
+
+            </div>
+
+        `;
+
+    });
+
+}
+else{
+
+    bookingDetails.innerHTML =
+        "No bookings found.";
+
+}
+function deleteBooking(index){
+
+    let bookings =
+        JSON.parse(
+            localStorage.getItem("bookings")
+        ) || [];
+
+    bookings.splice(index,1);
+
+    localStorage.setItem(
+        "bookings",
+        JSON.stringify(bookings)
+    );
+
+    location.reload();
+}
+
+function editBooking(index){
+
+    let bookings =
+        JSON.parse(
+            localStorage.getItem("bookings")
+        ) || [];
+
+    let newDate =
+        prompt(
+            "Enter new booking date",
+            bookings[index].date
+        );
+
+
+    if(newDate){
+
+        bookings[index].date =
+            newDate;
+
+        localStorage.setItem(
+            "bookings",
+            JSON.stringify(bookings)
+        );
+
+        location.reload();
+
+    }
+
+}
+</script>
+<script src="navbar.js"></script>
+</body>
+</html>

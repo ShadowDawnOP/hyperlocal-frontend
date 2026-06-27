@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Reviews</title>
+
+<style>
+
+body{
+    background:#f4f6f8;
+    font-family:system-ui;
+}
+
+.container{
+    max-width:800px;
+    margin:40px auto;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    margin-bottom:20px;
+    box-shadow:
+    0 4px 12px
+    rgba(0,0,0,0.08);
+}
+
+input,
+textarea{
+
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    box-sizing:border-box;
+
+}
+
+button{
+
+    padding:12px 20px;
+    border:none;
+    background:#3b82f6;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+
+}
+
+.review{
+
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:15px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Add Review</h2>
+
+<input
+id="reviewName"
+placeholder="Your Name">
+
+<input
+id="reviewRating"
+type="number"
+min="1"
+max="5"
+placeholder="Rating">
+
+<textarea
+id="reviewText"
+placeholder="Write Review">
+</textarea>
+
+<button
+onclick="addReview()">
+
+Submit Review
+
+</button>
+
+</div>
+
+<div id="reviewsContainer">
+
+</div>
+
+</div>
+
+<script>
+
+let reviews =
+JSON.parse(
+localStorage.getItem(
+"reviews"
+)
+) || [];
+
+displayReviews();
+
+function addReview(){
+
+    let name =
+    document.getElementById(
+    "reviewName"
+    ).value;
+
+    let rating =
+    document.getElementById(
+    "reviewRating"
+    ).value;
+
+    let review =
+    document.getElementById(
+    "reviewText"
+    ).value;
+
+    if(
+        name === "" ||
+        rating === "" ||
+        review === ""
+    ){
+        return;
+    }
+
+    reviews.push({
+
+        name:name,
+        rating:rating,
+        review:review
+
+    });
+
+    localStorage.setItem(
+
+        "reviews",
+
+        JSON.stringify(
+            reviews
+        )
+
+    );
+
+    location.reload();
+
+}
+
+function displayReviews(){
+
+    let container =
+    document.getElementById(
+    "reviewsContainer"
+    );
+
+    reviews.forEach(
+    function(item){
+
+        container.innerHTML += `
+
+        <div class="review">
+
+        <h3>
+        ${item.name}
+        </h3>
+
+        <p>
+        ⭐ ${item.rating}
+        </p>
+
+        <p>
+        ${item.review}
+        </p>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

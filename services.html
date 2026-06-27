@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | HyperLocal</title>
+    <style>
+        body {
+            margin: 0;
+            background: #f4f6f8;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        header {
+            background: white;
+            padding: 18px 40px;
+            border-bottom: 1px solid #ddd;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .helper-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .helper-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .helper-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .helper-skill {
+            color: #555;
+            margin: 8px 0;
+        }
+
+        .helper-rating {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .helper-price {
+            font-size: 16px;
+            font-weight: 600;
+            color: #3b82f6;
+            margin-bottom: 12px;
+        }
+
+        .helper-status {
+            font-size: 14px;
+            color: green;
+            margin-bottom: 15px;
+        }
+
+        .view-btn {
+            padding: 10px 20px;
+            border: none;
+            background: #3b82f6;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .view-btn:hover {
+            background: #2563eb;
+        }
+        .filter-buttons{
+            margin-bottom: 25px;
+        }
+
+        .filter-buttons button{
+            padding: 10px 16px;
+            margin-right: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #3b82f6;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .filter-buttons button:hover{
+            background: #2563eb;
+        }
+        .navbar{
+
+            background:white;
+            padding:15px 40px;
+            display:flex;
+            gap:20px;
+            align-items:center;
+            border-bottom:1px solid #ddd;
+        }
+        .navbar a{
+            text-decoration:none;
+            color:#333;
+            font-weight:600;
+        }
+        .navbar button{
+            margin-left:auto;
+            padding:8px 15px;
+            border:none;
+            background:red;
+            color:white;
+            border-radius:8px;
+            cursor:pointer;
+        }
+        select{
+
+            padding:10px;
+            border-radius:8px;
+            margin-bottom:20px;
+
+        }
+    </style>
+</head>
+
+<body>
+    <header>Available Helpers
+        <div class="navbar">
+
+    <a href="user-dashboard.html">
+        Home
+    </a>
+
+    <a href="services.html">
+        Services
+    </a>
+
+    <a href="my-bookings.html">
+        My Bookings
+    </a>
+
+    <a href="profile.html">
+        Profile
+    </a>
+    <a href="stats.html">
+    Statistics
+    </a>
+
+    <button onclick="logout()">
+        Logout
+    </button>
+
+    </div>
+    </header>
+    <div class="container">
+        <div class="page-title">Find the Right Helper</div>
+        <div class="search-box">
+            <input type="text" placeholder="Search by skill..." id="searchInput" onkeyup="searchHelpers()">
+        </div>
+        <div class="filter-buttons">
+            <button onclick="filterHelpers('All')">All</button>
+            <button onclick="filterHelpers('Tutor')">Tutors</button>
+            <button onclick="filterHelpers('Editor')">Editors</button>
+            <button onclick="filterHelpers('Designer')">Designers</button>
+            <select id="sortRating" onchange="sortByRating()">
+
+            <option value="">
+                Sort By Rating
+            </option>
+
+            <option value="high">
+                High To Low
+            </option>
+
+            <option value="low">
+                Low To High
+            </option>
+
+        </select>
+        <button onclick="showAvailable()">
+            Available Only
+        </button>
+        <button onclick="displayHelpers(helpers)">
+            Reset
+        </button>
+        </div>
+        <div class="helper-grid" id="helpers-container">
+
+        </div>
+    </div>
+<script>
+
+    if(
+        localStorage.getItem("loggedIn")
+        !== "true"
+    ){
+
+        window.location.href =
+            "login.html";
+
+    }
+    let helperStatus =
+    localStorage.getItem(
+        "helperStatus"
+    ) || "Online";
+
+    let helpers = [
+        {
+            name: "Rahul Verma",
+            skill: "Math Tutor",
+            rating: 4.8,
+            price: "₹300/hour",
+            status: helperStatus,
+            experience: "3 Years",
+            location: "Delhi"
+        },
+        {
+            name: "Priya Sharma",
+            skill: "Video Editor",
+            rating: 4.9,
+            price: "₹400/hour",
+            status: "Online",
+            experience: "5 Years",
+            location: "Mumbai"
+        },
+        {
+            name: "Aman Singh",
+            skill: "Graphic Designer",
+            rating: 4.7,
+            price: "₹350/hour",
+            status: "Busy",
+            experience: "7 Years",
+            location: "Delhi"
+        }
+    ];
+    let container = document.getElementById("helpers-container");
+    function displayHelpers(data) {
+        container.innerHTML = "";
+        data.forEach(function (helper,index) {
+            container.innerHTML += `
+
+            <div class="helper-card">
+
+                <div class="helper-name">${helper.name}</div>
+
+                <div class="helper-skill">${helper.skill}</div>
+
+                <div class="helper-rating">⭐${helper.rating}</div>
+
+                <div class="helper-price">${helper.price}</div>
+
+                <div class="helper-status">
+                    ${helper.status === "Available Now"
+                        ? "🟢 Available Now"
+                        : "🔴 Busy"}
+                </div>
+
+                <button class="view-btn" onclick="viewProfile(${index})">View Profile</button>
+
+        </div>
+
+        `;
+
+        });
+    }
+    displayHelpers(helpers);
+    function searchHelpers() {
+
+        let searchText = document
+            .getElementById("searchInput")
+            .value
+            .toLowerCase();
+
+        let filteredHelpers = helpers.filter(function (helper) {
+
+            return helper.skill
+                .toLowerCase()
+                .includes(searchText);
+
+        });
+
+        displayHelpers(filteredHelpers);
+
+    }
+    function filterHelpers(category){
+        if(category === "All"){
+            displayHelpers(helpers);
+            return;
+        }
+
+        let filteredHelpers = helpers.filter(function(helper){
+
+            return helper.skill.includes(category);
+
+        });
+
+        displayHelpers(filteredHelpers);
+
+    }
+    function sortByRating(){
+
+        let value =
+            document.getElementById(
+                "sortRating"
+            ).value;
+
+        let sorted =
+            [...helpers];
+
+        if(value === "high"){
+
+            sorted.sort(function(a,b){
+
+                return b.rating - a.rating;
+
+            });
+
+        }
+
+        else if(value === "low"){
+
+            sorted.sort(function(a,b){
+
+                return a.rating - b.rating;
+
+            });
+
+        }
+
+        displayHelpers(sorted);
+
+    }
+    function showAvailable(){
+
+        let availableHelpers =
+
+        helpers.filter(
+            function(helper){
+
+                return helper.status ===
+                    "Available Now";
+
+            }
+        );
+
+        displayHelpers(
+            availableHelpers
+        );
+
+    }
+    function viewProfile(index){
+
+    localStorage.setItem(
+        "selectedHelper",
+        JSON.stringify(
+            helpers[index]
+        )
+    );
+
+    window.location.href =
+        "helper-profile.html";
+
+    }
+</script>
+<script src="navbar.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | HyoerLocal</title>
+    <style>
+        body{
+            margin: 0;
+            background: #f4f6f8;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .login-card{
+            background: #fff;
+            padding: 40px;
+            width: 350px;
+            border-radius: 24px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+        }
+        h2{
+            margin: 0 0 20px;
+            text-align: center;
+            color: #222;
+        }
+        input{
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 16px;
+            font-size: 16px;
+        }
+        button{
+            width: 100px;
+            padding: 12px 24px;
+            margin: 10px auto 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0062ff;
+            border: 1px solid #ccc;
+            border-radius: 16px;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover{
+            background: #0036ac;
+        }
+        .link{
+            text-align: center;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+        .link a{
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <h2>Login</h2>
+        <input id="email" type="email" placeholder="Email">
+        <input id="password" type="password" placeholder="Password">
+        <select id="role">
+            <option value="">Select Role</option>
+            <option value="user">User</option>
+            <option value="helper">Helper</option>
+        </select>
+        <button onclick="validateLogin()">Login</button>
+        <p id="message"></p>
+        <div class="link">
+            Don't have an account? <a href="signup.html">Sign Up</a>
+        </div>
+    </div>
+    <script>
+        function validateLogin(){
+            let email= document.getElementById("email").value;
+            let password= document.getElementById("password").value;
+            let role=document.getElementById("role").value;
+            let message= document.getElementById("message");
+            if(email === "" || password === "" || role === ""){
+                message.innerText="Please fill all fields ❌";
+            }
+            else if(role === "user"){
+
+                localStorage.setItem(
+                    "loggedIn",
+                    "true"
+                );
+
+                window.location.href =
+                    "user-dashboard.html";
+
+            }
+            else if(role === "helper"){
+
+                localStorage.setItem(
+                    "loggedIn",
+                    "true"
+                );
+
+                window.location.href =
+                    "helper-dashboard.html";
+
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard | HyperLocal</title>
+    <style>
+        body{
+            margin: 0;
+            background: #f4f6f8;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+        .dark-mode{
+
+            background:#121212;
+            color:white;
+
+        }
+
+        .dark-mode header{
+
+            background:#1e1e1e;
+            color:white;
+
+        }
+
+        .dark-mode .category-card,
+        .dark-mode .link-card{
+
+            background:#2a2a2a;
+            color:white;
+
+        }
+
+        .dark-mode input{
+
+            background:#333;
+            color:white;
+            border:1px solid #555;
+
+        }
+        header{
+            background: white;
+            padding: 18px 40px;
+            border-bottom: 1px solid #ddd;
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+        }
+        .dashboard-container{
+            padding: 40px;
+        }
+        .welcome{
+            font-size: 28px;
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 20px;
+        }
+        .search-bar input{
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+        .section-title{
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .categories{
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 20px;
+        }
+        .category-card{
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            font-size: 16px;
+            font-weight: 500;
+            color: #333;
+            cursor: pointer;
+            transform: scale(1);
+            transition: transform 0.3s 
+        }
+        .category-card:hover{
+            transform: scale(1.1);
+            background: #3f45fa;
+        }
+        .quick-links{
+            margin-top: 40px;
+        }
+        .link-card{
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+        .link-card:hover{
+            background: #f2f5ff;
+        }
+        .navbar{
+
+            background:white;
+            padding:15px 40px;
+            display:flex;
+            gap:20px;
+            align-items:center;
+            border-bottom:1px solid #ddd;
+        }
+        .navbar a{
+            text-decoration:none;
+            color:#333;
+            font-weight:600;
+        }
+        .navbar button{
+            margin-left:auto;
+            padding:8px 15px;
+            border:none;
+            background:red;
+            color:white;
+            border-radius:8px;
+            cursor:pointer;
+        }
+       
+    </style>
+</head>
+<body>
+    <header>HyperLocal Dashboard  <button
+        id="themeBtn"
+        onclick="toggleTheme()"
+        style="
+            float:right;
+            padding:8px 15px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+        ">
+        🌙 Dark Mode
+    </button>
+
+    <div class="navbar">
+
+    <a href="user-dashboard.html">
+        Home
+    </a>
+
+    <a href="services.html">
+        Services
+    </a>
+
+    <a href="my-bookings.html">
+        My Bookings
+    </a>
+
+    <a href="profile.html">
+        Profile
+    </a>
+    <a href="stats.html">
+    Statistics
+    </a>
+    <button onclick="logout()">
+        Logout
+    </button>
+
+    </div>
+    </header>
+    <div class="dashboard-container">
+        <div class="welcome">Welcome, User 👋</div>
+        <div class="search-bar">
+            <input type="text" placeholder="Search Helpers or Services...">
+        </div>
+        <div class="section-title">Popular Categories</div>
+        <div class="categories">
+            <div class="category-card">Tutoring</div>
+            <div class="category-card">Home Repairs</div>
+            <div class="category-card">Cleaning</div>
+            <div class="category-card">Editing / Writing</div>
+            <div class="category-card">Pet Care</div>
+            <div class="category-card">Tech Supprot</div>
+        </div>
+        <div class="quick-links">
+            <div class="section-title">Quick Links</div>
+            <div class="link-card">Your Bookings</div>
+            <div class="link-card" onclick="window.location.href='user-profile.html'">Your Profile</div>
+            <div class="link-card">Help & Support</div>
+            <div class="link-card"  onclick="logout()">Logout</div>
+        </div>
+    </div>
+<script>
+if(
+    localStorage.getItem("loggedIn")
+    !== "true"
+){
+
+    window.location.href =
+        "login.html";
+
+}
+
+function logout(){
+
+    let confirmLogout =
+        confirm(
+            "Are you sure you want to logout?"
+        );
+
+    if(confirmLogout){
+
+        window.location.href =
+            "login.html";
+
+    }
+
+}
+function toggleTheme(){
+
+    document.body.classList.toggle(
+        "dark-mode"
+    );
+
+    let themeBtn =
+        document.getElementById(
+            "themeBtn"
+        );
+
+    if(
+        document.body.classList.contains(
+            "dark-mode"
+        )
+    ){
+
+        localStorage.setItem(
+            "theme",
+            "dark"
+        );
+
+        themeBtn.innerText =
+            "☀️ Light Mode";
+
+    }
+    else{
+
+        localStorage.setItem(
+            "theme",
+            "light"
+        );
+
+        themeBtn.innerText =
+            "🌙 Dark Mode";
+
+    }
+
+}
+let savedTheme =
+    localStorage.getItem(
+        "theme"
+    );
+
+if(savedTheme === "dark"){
+
+    document.body.classList.add(
+        "dark-mode"
+    );
+
+}
+
+</script>
+<script src="navbar.js"></script>
+</body>
+</html>

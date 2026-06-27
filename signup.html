@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | HyperLocal</title>
+    <style>
+        body{
+            margin: 0;
+            background: #f4f6f8;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;  
+        }
+        .signup-card{
+            background: #fff;
+            padding: 40px;
+            width: 300px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+        }
+        h2{
+            margin: 0 0 20px;
+            text-align: center;
+            color: #222;
+        }
+        input,select{
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 16px;
+            font-size: 16px;
+        }
+        button{
+            width: 100%;
+            padding: 12px;
+            background: #2759e4;
+            border: none;
+            border-radius: 16px;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover{
+            background: #051d96;
+        }
+        .link{
+            text-align: center;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+        .link a{
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="signup-card">
+        <h2>Create an Account</h2>
+        <input type="text" placeholder="Full Name">
+        <input type="email" placeholder="Email">
+        <input id="password" type="password" placeholder="Password">
+        <input id="confirmPassword" type="password" placeholder="Confirm Password">
+
+        <select>
+            <option value="" disabled selected>Select Role</option>
+            <option value="user">User(Find Helpers)</option>
+            <option value="helper">Helper(Provide Services)</option>
+        </select>
+        <button onclick="validateSignup()">Sign Up</button>
+        <div class="link">Already have an account? <a href="login.html">Login</a></div>
+        <p id="message"></p>
+    </div>
+    <script>
+        function validateSignup(){
+            let password=document.getElementById("password").value;
+            let confirmPassword=document.getElementById("confirmPassword").value;
+            let message=document.getElementById("message");
+            if(password === confirmPassword){
+                message.innerText="Password match  ✅";
+            }
+            else{
+                message.innerText="Passwords do not match ❌";
+            }
+        }
+    </script>
+</body>
+</html>

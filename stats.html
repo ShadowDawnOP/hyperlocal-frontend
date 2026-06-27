@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Statistics Dashboard</title>
+
+<style>
+
+body{
+    margin:0;
+    background:#f4f6f8;
+    font-family:system-ui;
+}
+
+header{
+    background:white;
+    padding:18px 40px;
+    border-bottom:1px solid #ddd;
+    font-size:20px;
+    font-weight:600;
+}
+
+.container{
+    max-width:1000px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.stats-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:20px;
+
+}
+
+.stat-card{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:12px;
+
+    text-align:center;
+
+    box-shadow:
+    0 4px 12px
+    rgba(0,0,0,0.08);
+
+}
+
+.stat-number{
+
+    font-size:40px;
+
+    font-weight:700;
+
+    color:#2563eb;
+
+}
+
+.stat-title{
+
+    margin-top:10px;
+
+    color:#555;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+Statistics Dashboard
+</header>
+
+<div class="container">
+
+<div class="stats-grid">
+
+<div class="stat-card">
+
+<div
+class="stat-number"
+id="totalBookings">
+
+0
+
+</div>
+
+<div class="stat-title">
+
+Total Bookings
+
+</div>
+
+</div>
+
+<div class="stat-card">
+
+<div
+class="stat-number"
+id="pendingBookings">
+
+0
+
+</div>
+
+<div class="stat-title">
+
+Pending Bookings
+
+</div>
+
+</div>
+
+<div class="stat-card">
+
+<div
+class="stat-number"
+id="acceptedBookings">
+
+0
+
+</div>
+
+<div class="stat-title">
+
+Accepted Bookings
+
+</div>
+
+</div>
+
+<div class="stat-card">
+
+<div
+class="stat-number"
+id="totalNotifications">
+
+0
+
+</div>
+
+<div class="stat-title">
+
+Notifications
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let bookings =
+JSON.parse(
+localStorage.getItem(
+"bookings"
+)
+) || [];
+
+let pending = 0;
+let accepted = 0;
+
+bookings.forEach(function(booking){
+
+    if(booking.status === "Pending"){
+        pending++;
+    }
+
+    if(booking.status === "Accepted"){
+        accepted++;
+    }
+
+});
+
+document.getElementById(
+"totalBookings"
+).innerText =
+bookings.length;
+
+document.getElementById(
+"pendingBookings"
+).innerText =
+pending;
+
+document.getElementById(
+"acceptedBookings"
+).innerText =
+accepted;
+
+</script>
+
+</body>
+</html>
